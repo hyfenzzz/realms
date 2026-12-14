@@ -1,22 +1,21 @@
-import { createClient } from '@/utils/supabase/server'
-import { cookies } from 'next/headers'
+'use client'
+import { useEffect, useState } from 'react'
+import { createClient } from '@/utils/supabase/client'
 
-export default async function Page() {
-  const cookieStore = await cookies()
-  const supabase = createClient(cookieStore)
+export default function Home() {
+  const [status, setStatus] = useState('Checking...')
 
-  const { data: todos } = await supabase.from('todos').select()
-
-  return (    
+  useEffect(() => {
+    const supabase = createClient()
+    supabase.auth.getSession().then(({ error }) => {
+      setStatus(error ? 'Error: ' + error.message : 'Connected to Supabase!')
+    })
+  }, [])
+  
+  return (
     <main className="p-8">
-      <h1 className="text-3x1 font-bold">Writers' Rooms</h1>
-      <p>Hello World.</p>
-          
-      <ul>
-        {todos?.map((todo) => (
-          <li key={todo.id}>{todo.name}</li>
-        ))}
-      </ul>
+      <h1 className="text-3xl font-bold">Writers' Rooms</h1>
+      <p>{status}</p>
     </main>
   )
 }

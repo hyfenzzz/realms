@@ -1,11 +1,36 @@
-# realms
-A social media platform that focuses on live collaboration between anonymous writers to create and write worlds of fiction and narration. 
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-Realms is a web application that capitalises on a feature called "Rooms". Currently, collaboration in creative works between the average internet users are limited to Reddit threads and to some extent Discord forum channels. However, this is a messy structure. Realms gives this purpose a home. Users can create new rooms to make a new world with predetermined characters or themes for poetic writings, or join an existing one to contribute to an ever expanding world created by someone else.
+## Getting Started
 
-# Rooms
-So, what exactly are rooms? Think of a room as a thread or forum. When a room is created, it contains tags that indicate the type of content it allows as well as the genre or themes of the story. For example, some tags would be "Original", "Fanmade", "Open-World", "Long form", etc. Each room has its own set of guidelines, and no two rooms are the same. Predetermined and named characters are an example of what can be added to a room's guidelines, which will be instantly shown to users who are visiting that room for the very first time.
+First, run the development server:
 
-Collaboration is maintained through a queue system. When a user decides to contribute a post to an existing room, they obtain a queue position that enables them to post once the previous queue holder has posted their contribution. While waiting, users can already begin writing and saving their drafts, and use the pre-send feature that notifies them for a final check before posting once the previous contributor has posted. Users can also withdraw and leave the queue if they change their minds while waiting. A timeout system of 24 hours will also be implemented after the previous user has posted to prevent skipping your queue turn without withdrawing.
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
 
-The end goal of realms is to create a safe and private space for those interested in writing to share their stories and collaborate with others in creating their worlds.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+
+## Learn More
+
+To learn more about Next.js, take a look at the following resources:
+
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

@@ -1,26 +1,52 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Fonts (set up in layout.tsx) */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Colors and animations: these become classes like bg-ink, text-ember, animate-fade-up */
+@theme {
+  --color-ink: #fff8e7;        /* page background: cosmic latte */
+  --color-night: #fffdf6;      /* cards, panels (a lighter cream) */
+  --color-dusk: #f3e8cc;       /* chips, raised surfaces */
+  --color-line: #e2d5b5;       /* borders */
+  --color-parchment: #2b2118;  /* main text: warm dark brown */
+  --color-mist: #7a6c58;       /* muted text */
+  --color-ember: #b45309;      /* accent: deeper burnt orange */
+  --color-ember-soft: #92400e; /* accent hover and tag text */
+  --color-violet: #f5b971;     /* hero glow: now a soft gold */
+  --color-danger: #c62f3a;     /* errors */
+
+  --animate-fade-up: fade-up 0.5s ease-out both;
+  --animate-fade-in: fade-in 0.6s ease-out both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ink);
+  color: var(--color-parchment);
+  color-scheme: light;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-ember) 35%, transparent);
+}
+
+/* Respect people who turn off animations in their OS settings */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
-/* Fonts (set up in layout.tsx) */
 @theme inline {
   --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-serif: var(--font-elite), 'Courier New', monospace;
 }
 
-/* Colors and animations: these become classes like bg-ink, text-ember, animate-fade-up */
 @theme {
-  --color-ink: #fff8e7;        /* page background: cosmic latte */
-  --color-night: #fffdf6;      /* cards, panels (a lighter cream) */
-  --color-dusk: #f3e8cc;       /* chips, raised surfaces */
-  --color-line: #e2d5b5;       /* borders */
-  --color-parchment: #2b2118;  /* main text: warm dark brown */
-  --color-mist: #7a6c58;       /* muted text */
-  --color-ember: #b45309;      /* accent: deeper burnt orange */
-  --color-ember-soft: #92400e; /* accent hover and tag text */
-  --color-violet: #f5b971;     /* hero glow: now a soft gold */
+  --color-ink: #eaf5fb;        /* page background: pale sky */
+  --color-night: #f7fbfe;      /* cards, panels */
+  --color-dusk: #d5eaf6;       /* chips, raised surfaces */
+  --color-line: #b4d3e6;       /* borders */
+  --color-parchment: #0b2a4a;  /* main text: deep navy */
+  --color-mist: #4d6b85;       /* muted text */
+  --color-ember: #0a5cb8;      /* accent: royal blue */
+  --color-ember-soft: #084a94; /* accent hover and tag text */
+  --color-violet: #5ad8e6;     /* header glow and highlights: the header's cyan */
   --color-danger: #c62f3a;     /* errors */
+  --color-deep: #0b3d75;       /* header overlay and fallback */
 
   --animate-fade-up: fade-up 0.5s ease-out both;
   --animate-fade-in: fade-in 0.6s ease-out both;
+  --animate-float: float 9s ease-in-out infinite;
 
   @keyframes fade-up {
     from { opacity: 0; transform: translateY(12px); }
@@ -29,6 +29,11 @@
   @keyframes fade-in {
     from { opacity: 0; }
     to   { opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33%      { transform: translate(24px, 10px) scale(1.06); }
+    66%      { transform: translate(-18px, 16px) scale(0.96); }
   }
 }
 

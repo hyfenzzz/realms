@@ -1,9 +1,15 @@
 import type { Metadata } from 'next'
-import { Fraunces, Inter } from 'next/font/google'
+import { Special_Elite, Inter } from 'next/font/google'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
-const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces' })
+const inter = Inter({ 
+  subsets: ['latin'], 
+  variable: '--font-inter' })
+const elite = Special_Elite({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-elite',
+})
 
 export const metadata: Metadata = {
   title: 'Realms',
@@ -12,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${fraunces.variable}`}>
+    <html lang="en" className={`${inter.variable} ${elite.variable}`}>
       <body className="font-sans antialiased">{children}</body>
     </html>
   )

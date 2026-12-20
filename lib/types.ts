@@ -5,4 +5,5 @@ export type Room = {
   tags: string[]
   createdAt: string
   activity: number
+  firstPost: string | null
 }

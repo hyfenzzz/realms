@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { createClient } from '@/utils/supabase/client'
 import { ensureUser } from '@/lib/ensureUser'
+import Loader from '@/components/Loader'
 
 type RoomInfo = {
   id: string
@@ -78,7 +79,7 @@ export default function RoomView({ roomId }: { roomId: string }) {
     }
   }
 
-if (room === undefined) return <p className="p-8 text-mist">Loading room...</p>
+if (room === undefined) return <Loader label="Opening the room…" />
 if (room === null) {
   return (
     <main className="p-8">

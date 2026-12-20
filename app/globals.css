@@ -16,11 +16,12 @@
   --color-ember-soft: #084a94; /* accent hover and tag text */
   --color-violet: #5ad8e6;     /* header glow and highlights: the header's cyan */
   --color-danger: #c62f3a;     /* errors */
-  --color-deep: #0b3d75;       /* header overlay and fallback */
+  --color-deep: #0B5EB2;       /* header overlay and fallback */
 
   --animate-fade-up: fade-up 0.5s ease-out both;
   --animate-fade-in: fade-in 0.6s ease-out both;
   --animate-float: float 9s ease-in-out infinite;
+  --animate-ink: ink 1.6s ease-in-out infinite;
 
   @keyframes fade-up {
     from { opacity: 0; transform: translateY(12px); }
@@ -34,6 +35,11 @@
     0%, 100% { transform: translate(0, 0) scale(1); }
     33%      { transform: translate(24px, 10px) scale(1.06); }
     66%      { transform: translate(-18px, 16px) scale(0.96); }
+  }
+  @keyframes ink {
+    0%   { transform: scaleX(0); transform-origin: left; opacity: 1; }
+    60%  { transform: scaleX(1); transform-origin: left; opacity: 1; }
+    100% { transform: scaleX(1); transform-origin: left; opacity: 0; }
   }
 }
 
@@ -54,4 +60,11 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+html.no-scrollbar {
+  scrollbar-width: none;            /* Firefox and current Chrome */
+}
+html.no-scrollbar::-webkit-scrollbar {
+  display: none;                    /* Safari and older Chrome */
 }

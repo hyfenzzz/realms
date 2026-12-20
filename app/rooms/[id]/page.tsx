@@ -1,10 +1,9 @@
-'use client'
-import { use } from 'react'
+import { Suspense } from 'react'
 import Link from 'next/link'
 import { mockRooms } from '@/lib/mockRooms'
 
-export default function RoomPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = use(params)
+async function RoomContent({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
   const room = mockRooms.find((r) => r.id === id)
 
   if (!room) {
@@ -30,5 +29,13 @@ export default function RoomPage({ params }: { params: Promise<{ id: string }> }
         Posts and the queue will go here.
       </div>
     </main>
+  )
+}
+
+export default function RoomPage({ params }: { params: Promise<{ id: string }> }) {
+  return (
+    <Suspense fallback={<p className="p-8">Loading room...</p>}>
+      <RoomContent params={params} />
+    </Suspense>
   )
 }

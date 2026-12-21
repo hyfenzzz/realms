@@ -8,6 +8,10 @@ export default function About() {
       <p className="mt-4 leading-relaxed text-mist">
         Realms is a place for writers to build worlds and stories together, one turn at a time.
       </p>
+      
+      <p className="mt-4 leading-relaxed text-mist">
+        Anyone and everyone can create a room with its own themes, universes, power systems or even existing characters. Collaborate in real time by adding posts to the room you want to contribute to.
+      </p>
       <h2 className="mt-8 font-serif text-2xl">Credits</h2>
       <p className="mt-2 text-mist">Created by hyfenzzz.</p>
     </main>
